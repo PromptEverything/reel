@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="ReelScene" extends="Scene">
+  <script type="text/brightscript" uri="pkg:/source/util.brs"/>
+  <script type="text/brightscript" uri="pkg:/source/captions.brs"/>
+  <script type="text/brightscript" uri="ReelScene.brs"/>
+  <script type="text/brightscript" uri="Playback.brs"/>
+  <script type="text/brightscript" uri="Captions.brs"/>
+  <script type="text/brightscript" uri="Cast.brs"/>
+  <script type="text/brightscript" uri="Sections.brs"/>
+  <script type="text/brightscript" uri="Screen.brs"/>
+  <script type="text/brightscript" uri="pkg:/components/Pairing.brs"/>
+  <children>
+    <Label translation="[55,28]" text="reel." color="0xedbf75ff" width="130" height="55" font="font:LargeBoldSystemFont"/>
+    <Label id="accountLabel" translation="[830,39]" width="390" horizAlign="right" color="0xa7afbdff"/>
+    <Rectangle translation="[55,91]" width="1170" height="1" color="0x303946ff"/>
+    <ButtonGroup id="nav" translation="[55,108]" layoutDirection="horiz" buttonHeight="46" minWidth="80" maxWidth="170" itemSpacings="[8]"/>
+    <Label id="heading" translation="[55,170]" width="1170" height="40" text="Your private cinema" font="font:MediumBoldSystemFont"/>
+    <Group id="sections" translation="[260,165]" visible="false"/>
+    <Label id="message" translation="[55,290]" width="1140" height="170" wrap="true" color="0xa7afbdff" text="Connect to the Reel TV companion to open your library."/>
+    <RowList id="rows" translation="[55,239]" itemComponentName="ReelCard" itemSize="[1160,342]" rowItemSize="[[180,290]]" itemSpacing="[0,25]" rowItemSpacing="[[20,0]]" rowLabelOffset="[[0,10]]" showRowLabel="[true]" rowFocusAnimationStyle="fixedFocusWrap" numRows="2"/>
+    <MarkupGrid id="catalog" translation="[55,225]" itemComponentName="CatalogCard" itemSize="[176,202]" itemSpacing="[22,18]" numColumns="6" numRows="2" drawFocusFeedback="false" vertFocusAnimationStyle="floatingFocus" visible="false"/>
+    <Label id="catalogStatus" translation="[55,650]" width="1160" height="26" color="0xa7afbdff" font="font:SmallSystemFont"/>
+    <Rectangle translation="[0,678]" width="1280" height="42" color="0x0c0f14ff"/>
+    <Label translation="[55,683]" width="1180" height="29" text="ARROWS  Browse     OK  Select     BACK  Return     *  Account / playback options" color="0x9ba4b3ff" font="font:SmallSystemFont"/>
+    <Video id="video" width="1280" height="720" visible="false" enableUI="false" notificationInterval="0.25"/>
+    <Audio id="audio"/>
+    <PlaybackInput id="playbackInput"/>
+    <Group id="playOverlay" visible="false">
+      <Rectangle id="audioBackground" width="1280" height="720" color="0x151e2aff" visible="false"/>
+      <Rectangle translation="[0,0]" width="1280" height="78" color="0x0c0f14dd"/>
+      <Label id="playTitle" translation="[50,22]" width="1160" height="50" font="font:MediumBoldSystemFont"/>
+      <Rectangle translation="[0,520]" width="1280" height="200" color="0x0c0f14ee"/>
+      <Poster id="previewFrame" translation="[60,365]" width="240" height="135" visible="false"/>
+      <Label id="playStatus" translation="[55,532]" width="1150" height="30" text="Starting playback..." font="font:SmallSystemFont"/>
+      <Rectangle id="seekTrack" translation="[55,574]" width="1170" height="8" color="0x596473ff"/>
+      <Rectangle id="seekFill" translation="[55,574]" width="0" height="8" color="0xedbf75ff"/>
+      <Group id="transport" translation="[55,600]"/>
+      <Label id="playHint" translation="[55,673]" width="1180" height="28" text="Arrows: move   OK: select   Up: timeline   Play: pause/resume   Back: return" color="0xa7afbdff" font="font:SmallSystemFont"/>
+    </Group>
+    <Group id="captionBox" translation="[180,558]" visible="false">
+      <Rectangle width="920" height="108" color="0x000000cc"/>
+      <Label id="captionText" translation="[16,5]" width="888" height="98" wrap="true" numLines="3" horizAlign="center" vertAlign="center" font="font:MediumSystemFont"/>
+    </Group>
+    <Timer id="connectTimer" duration="2" repeat="true"/>
+    <Timer id="progressTimer" duration="10" repeat="true"/>
+    <Timer id="hideTimer" duration="6" repeat="false"/>
+    <Timer id="focusTimer" duration="0.1" repeat="false"/>
+    <Timer id="castTimer" duration="3" repeat="true"/>
+    <Timer id="pairTimer" duration="3" repeat="true"/>
+    <Group id="pairCard" visible="false">
+      <Rectangle width="1280" height="720" color="0x10151dff"/>
+      <Label translation="[130,40]" width="1020" height="70" text="Sign in with your phone" horizAlign="center"/>
+      <Poster id="pairImage" translation="[475,128]" width="330" height="330" loadDisplayMode="scaleToFit"/>
+      <Label id="pairCode" translation="[150,478]" width="980" height="60" horizAlign="center"/>
+      <Label translation="[62,550]" width="1156" height="110" horizAlign="center" wrap="true" numLines="3" text="Scan with your phone camera, or enter the code in Reel Settings. OK renews the code. Back signs in with a password."/>
+    </Group>
+  </children>
+</component>

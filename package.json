@@ -1,0 +1,18 @@
+{
+  "name": "reel-media-ui-tests",
+  "version": "2.1.2",
+  "private": true,
+  "description": "Development-only DOM event tests; no Node dependency at runtime.",
+  "scripts": {
+    "test": "node tests/player-fullscreen.test.cjs && node tests/audio-navigation.test.cjs",
+    "test:roku": "node tests/roku-behavior.cjs",
+    "check:roku": "node roku/tools/node_modules/brighterscript/dist/cli.js --project roku/bsconfig.json --create-package false --copy-to-staging false",
+    "build:roku": "node roku/tools/node_modules/brighterscript/dist/cli.js --project roku/bsconfig.json",
+    "test:catalog": "node tests/catalog-pagination.test.cjs",
+    "test:cast": "node tests/cast-ui.test.cjs && node tests/cast-receiver.test.cjs",
+    "test:cast:browser": "node tests/casting.browser.cjs"
+  },
+  "devDependencies": {
+    "linkedom": "0.18.12"
+  }
+}

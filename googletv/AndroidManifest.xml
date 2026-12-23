@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.reelmedia.reel.tv" android:versionCode="2" android:versionName="1.0.1">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-feature android:name="android.software.leanback" android:required="true" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <application android:label="Reel" android:icon="@drawable/ic_reel" android:banner="@drawable/banner" android:theme="@style/TvTheme" android:allowBackup="false" android:fullBackupContent="false" android:debuggable="false" android:usesCleartextTraffic="true" android:hardwareAccelerated="true" android:supportsRtl="true">
+        <activity android:name=".TvActivity" android:exported="true" android:launchMode="singleTask" android:screenOrientation="landscape" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|density" android:windowSoftInputMode="adjustPan">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent-filter>
+            <!-- Reel on the computer opens the app with this link (Android TV Remote service), so a cast can reach a TV showing another app. -->
+            <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="reeltv" android:host="open"/></intent-filter>
+        </activity>
+    </application>
+</manifest>

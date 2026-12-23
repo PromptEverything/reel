@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="CatalogCard" extends="Group">
+  <interface>
+    <field id="itemContent" type="node" onChange="contentChanged"/>
+    <field id="focusPercent" type="float" onChange="focusChanged"/>
+  </interface>
+  <script type="text/brightscript" uri="ReelCard.brs"/>
+  <children>
+    <Rectangle id="border" width="176" height="166" color="0x303946ff"/>
+    <Rectangle translation="[4,4]" width="168" height="158" color="0x202a38ff"/>
+    <Label id="fallback" translation="[12,22]" width="152" height="130" wrap="true" horizAlign="center" font="font:SmallSystemFont"/>
+    <Poster id="poster" translation="[4,4]" width="168" height="158" loadWidth="168" loadHeight="158" loadDisplayMode="scaleToFit"/>
+    <Label id="title" translation="[0,169]" width="176" height="33" font="font:SmallSystemFont"/>
+  </children>
+</component>

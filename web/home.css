@@ -1,0 +1,145 @@
+/* The lead always opens the user's own last title or latest addition. */
+.spotlight {
+ position:relative; isolation:isolate; display:flex; align-items:center;
+ min-height:clamp(320px,28vw,428px); overflow:hidden; border-radius:21px;
+ background:#161b24 url(/horizon.svg) center 50%/cover;
+}
+.spotlight:has(.hero-image) { background-image:none }
+.hero-image { position:absolute; z-index:-2; inset:0; width:100%; height:100%; object-fit:cover; object-position:62% 36% }
+.spotlight::before {
+ content:""; position:absolute; inset:0; z-index:-1;
+ background:linear-gradient(90deg,#0b0f17ed,#0b0f17cb 30%,#0b0f1794 55%,#0b0f171e 77%,transparent),linear-gradient(0deg,#090b10a8,transparent 64%);
+}
+.spotlight::after { content:""; position:absolute; inset:0; border-radius:inherit; border:1px solid #ffffff15; pointer-events:none }
+.feature-copy { width:62%; padding:clamp(28px,3.3vw,56px); overflow-wrap:anywhere }
+.feature-copy .eyebrow { display:flex; align-items:center; gap:11px }
+.feature-copy .eyebrow::before { content:""; flex:none; width:26px; height:2px; background:currentColor }
+.feature-copy h1 {
+ display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; text-wrap:balance;
+ font:500 clamp(2.9rem,4.7vw,5.4rem)/1.04 Georgia,"Noto Serif",serif; letter-spacing:-.045em;
+ margin:17px 0 12px; padding-bottom:.05em; text-shadow:0 2px 20px #0b0e1355;
+}
+.feature-meta { color:#e1e2e5; font-size:1rem; line-height:1.5; max-width:44ch }
+.feature-progress { display:flex; align-items:center; gap:13px; margin-top:19px; width:min(100%,340px) }
+.feature-progress .watch-progress { min-width:30px }
+.feature-progress span { font-size:.86rem; color:#f0ede8; white-space:nowrap; font-variant-numeric:tabular-nums }
+.feature-copy .actions { margin-top:26px }
+.feature-copy button { min-height:48px; padding-inline:25px; border-radius:12px }
+.feature-copy .secondary { background:#1a1d26ba; border:1px solid #ffffff45; backdrop-filter:blur(8px) }
+.feature-copy .secondary:hover { background:#343a46 }
+.has-cover .hero-image { filter:blur(26px) saturate(.85); transform:scale(1.12) }
+.has-cover::before { background:linear-gradient(90deg,#0c1019f2,#0c1019bd 45%,#0c10192a) }
+.feature-cover {
+ position:absolute; right:12%; top:50%; transform:translateY(-50%); width:auto; max-width:32%; height:83%;
+ object-fit:contain; border-radius:12px; box-shadow:0 10px 36px #04050a55;
+}
+.is-audio .feature-cover { right:8%; height:auto; width:31%; aspect-ratio:1; max-height:85% }
+
+/* Handled as native scroll regions so touch, keyboard and trackpad can mix. */
+.home-section { min-width:0; margin-top:26px }
+.shelf-controls { display:flex; gap:4px; flex-shrink:0 }
+.shelf-controls .icon { display:grid; place-items:center; min-width:40px; min-height:40px; border-radius:50%; background:#ffffff0a; color:var(--ink) }
+.shelf-controls .icon:hover:enabled { background:var(--raised); color:var(--gold) }
+.shelf-controls .icon:disabled { cursor:default; opacity:.4 }
+.shelf-controls .icon::before { content:""; width:8px; height:8px; border:solid currentColor; border-width:2px 2px 0 0; transform:translateX(-2px) rotate(45deg) }
+.shelf-controls .icon:first-child::before { transform:translateX(2px) rotate(225deg) }
+.home-shelf {
+ display:grid; grid-auto-flow:column; grid-auto-columns:clamp(145px,12.8vw,194px); gap:17px; align-items:start;
+ overflow-x:auto; overscroll-behavior-inline:contain; scroll-snap-type:x proximity; scroll-padding-inline:6px;
+ scrollbar-width:thin; scrollbar-color:#46505e transparent; padding:6px 6px 12px; margin:-6px -6px 0;
+}
+.home-shelf>* { scroll-snap-align:start }
+#home-continue { grid-auto-columns:clamp(250px,23vw,340px); gap:13px }
+.resume-card {
+ min-width:0; display:flex; gap:15px; align-items:center; text-align:left; border-radius:14px;
+ background:var(--panel); border:1px solid var(--line); padding:10px 16px 10px 10px; transition:border-color .18s,background-color .18s;
+}
+.resume-card:hover { background:var(--raised); border-color:#f2c57754 }
+.resume-card .poster { height:87px; flex:none; border-radius:7px }
+.resume-card .poster-fallback span { display:none }
+.resume-card .poster-fallback::after { content:""; position:absolute; inset:0; margin:auto; width:14px; height:17px; background:#fff5df; clip-path:polygon(8% 0,100% 50%,8% 100%) }
+.resume-info { min-width:0; flex:1; display:grid; grid-template-columns:minmax(0,1fr); gap:3px; color:var(--muted); font-size:.83rem }
+.resume-info>* { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.resume-info strong { font-size:1rem; color:var(--ink); font-weight:620 }
+.resume-info .resume-time { font-size:.75rem; margin:7px 0 3px; font-variant-numeric:tabular-nums }
+.resume-info .watch-progress { height:3px; background:#ffffff20 }
+.home-categories { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; border-top:1px solid var(--line); padding-top:18px; margin-top:27px }
+.home-categories button { display:grid; gap:4px; justify-items:start; padding:10px 7px; color:var(--muted); background:none; font-size:.88rem; border-radius:10px }
+.home-categories strong { color:var(--ink); font-weight:600; font-size:1.3rem }
+.home-categories button:hover { color:var(--gold); background:#ffffff09 }
+
+@media(max-width:1000px) {
+ .feature-copy { width:67%; padding:28px }
+ .feature-copy button { padding-inline:20px }
+ .feature-cover { right:6%; height:auto; width:29%; max-height:85% }
+ .is-audio .feature-cover { right:5%; width:30% }
+}
+@media(max-width:650px) {
+ .spotlight { align-items:end; min-height:clamp(315px,83vw,375px); border-radius:17px }
+ .spotlight::before { background:linear-gradient(90deg,#080b1266,#080b1255 44%,transparent 77%),linear-gradient(180deg,transparent,#0b0e137d 104px,#0b0e13e0 80%,#0b0e13fc) }
+ .hero-image { object-position:62% center }
+ .feature-copy { width:100%; padding:100px 20px 20px }
+ .feature-copy .eyebrow { font-size:.65rem; gap:8px; text-shadow:0 1px 4px #080b12 }
+ .feature-copy h1 { font-size:clamp(2.25rem,10vw,3.1rem); margin:11px 0 6px }
+ .feature-meta { font-size:.91rem }
+ .feature-copy button { padding-inline:15px; min-height:46px; flex:1; font-size:.95rem }
+ .feature-copy .actions { margin-top:18px }
+ .feature-progress { margin-top:13px }
+ .feature-progress span { font-size:.8rem }
+ .has-cover::before { background:linear-gradient(0deg,#0b0e13fc 0%,#0b0e13cd 55%,#0b0e1324) }
+ .has-cover .feature-copy { padding-top:149px }
+ .has-cover .feature-cover { top:17px; left:50%; right:auto; transform:translateX(-50%); width:auto; height:120px; max-width:90%; border-radius:7px }
+ .home-shelf { gap:13px; grid-auto-columns:clamp(120px,35vw,155px); scrollbar-width:none; padding-right:var(--gutter); margin-right:calc(-1 * var(--gutter)) }
+ .home-shelf::-webkit-scrollbar { display:none }
+ #home-continue { grid-auto-columns:clamp(230px,75vw,305px); gap:10px }
+ .home-section { margin-top:15px }
+ .home-section .section-heading { margin-bottom:9px }
+ .home-section h2 { font-size:1.29rem }
+ .shelf-controls { gap:0 }
+ .shelf-controls .icon { width:44px; height:44px; background:none }
+ .resume-card { gap:13px; padding:9px 14px 9px 9px }
+ .resume-card .poster { height:78px }
+ .resume-info strong { font-size:.95rem }
+ .home-categories { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px }
+ .home-categories button { padding-inline:5px; font-size:.76rem; min-width:0 }
+ .home-categories strong { font-size:1.13rem }
+}
+
+/* Music and audiobook panels share transport and chapter controls. */
+#book-detail,#book-player { max-width:650px; padding:32px; background:linear-gradient(155deg,#29273a,var(--panel) 62%) }
+#book-detail.is-music,#book-player.is-music { background:linear-gradient(155deg,#1e353e,var(--panel) 62%) }
+.book-heading { display:flex; gap:24px; align-items:center; margin:16px 0 25px; overflow-wrap:anywhere }
+.book-heading .poster { width:135px; flex-shrink:0; aspect-ratio:1; box-shadow:0 10px 28px #06080a3d }
+.book-heading h1 { font-size:2rem; line-height:1.13; margin:8px 0 }
+.book-heading p:not(.eyebrow),.book-description,.book-listener p:not(.eyebrow) { color:var(--muted); line-height:1.58; font-size:.92rem }
+.book-description { margin-bottom:22px; overflow-wrap:anywhere }
+.book-listener { max-width:400px; margin:15px auto; text-align:center; overflow-wrap:anywhere }
+.book-listener .poster { width:180px; margin:0 auto 20px }
+.book-listener h2 { font-size:1.6rem; margin:8px 0 }
+.book-seek { display:flex; align-items:center; gap:12px; margin:25px 0 15px }
+.book-seek span { font-size:.8rem; min-width:44px; font-variant-numeric:tabular-nums }
+.book-seek input,#book-volume { padding:0; accent-color:var(--gold) }
+.book-transport { display:flex; justify-content:center; align-items:center; gap:22px; margin:15px 0 25px }
+.book-transport .primary { border-radius:50%; width:64px; height:64px; font-size:1.4rem }
+.book-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
+.book-options label { font-size:.84rem }
+.book-options select { font-size:.89rem; padding-inline:9px }
+.book-chapters { margin-top:18px }
+.book-player-message { font-size:.85rem; color:var(--muted); min-height:24px; margin:16px 0 }
+.book-next { width:100%; margin-top:15px }
+.music-card .meta { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1px 7px }
+.music-card .track-time { color:#c1c9d6; font-variant-numeric:tabular-nums }
+.music-card .track-album { grid-column:1/-1 }
+.music-actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap }
+#book-player.is-music .book-speed-option,#book-player.is-music .book-sleep-option,#book-player.is-music .book-chapters { display:none }
+@media(max-width:650px) {
+ #book-detail,#book-player { padding:34px 19px 22px; max-height:94dvh }
+ .book-heading { gap:16px }
+ .book-heading .poster { width:min(25vw,104px) }
+ .book-heading h1 { font-size:1.55rem }
+ #book-detail .actions button { flex:1 1 auto; padding:11px; font-size:.9rem }
+ .book-listener .poster { width:145px }
+ .book-options { gap:10px }
+ .book-options .secondary { font-size:.88rem; padding:8px }
+ .music-actions button { padding-inline:12px; font-size:.87rem }
+}

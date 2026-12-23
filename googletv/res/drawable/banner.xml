@@ -1,0 +1,8 @@
+<!-- Google TV home-screen banner (320x180dp): the Reel mark and the word REEL. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="320dp" android:height="180dp" android:viewportWidth="320" android:viewportHeight="180">
+    <path android:fillColor="#0B0E13" android:pathData="M0,0h320v180h-320z"/>
+    <path android:fillColor="#EAB755" android:pathData="M24,53.5L83.8,90L24,126.5Z"/>
+    <path android:fillColor="#0B0E13" android:pathData="M31.8,69.1L63,90L31.8,110.9Z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#F0F2F6" android:strokeWidth="10" android:strokeLineCap="butt" android:strokeLineJoin="miter"
+        android:pathData="M117,60V120 M112,65H140A14,14 0 0 1 140,93H117 M135,93L154,120 M177,60V120 M172,65H206 M177,90H201 M172,115H206 M224,60V120 M219,65H253 M224,90H248 M219,115H253 M271,60V120 M266,115H296"/>
+</vector>

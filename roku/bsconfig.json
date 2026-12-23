@@ -1,0 +1,9 @@
+{
+  "rootDir": ".",
+  "files": ["source/**/*", "components/**/*", "images/**/*", "manifest", "LICENSE"],
+  "outFile": "../dist/reel-roku.zip",
+  "createPackage": true,
+  "copyToStaging": true,
+  "stagingDir": "../.roku-staging",
+  "autoImportComponentScript": false
+}

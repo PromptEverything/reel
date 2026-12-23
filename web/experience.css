@@ -1,0 +1,70 @@
+#reel-launch{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#0b0e13}
+.launch-logo{display:flex;align-items:center;gap:18px;transform:translateY(-10px)}
+.launch-mark{width:52px;height:56px;border-radius:15px;background:var(--gold);display:grid;place-items:center;animation:launch-mark .9s cubic-bezier(.16,1,.3,1) both}
+.launch-mark svg{width:32px;height:32px;color:#0b0e13}
+.launch-word{font-size:68px;line-height:1;font-weight:750;letter-spacing:-.075em;animation:launch-word 1s cubic-bezier(.16,1,.3,1) both}
+.launch-word b{color:var(--gold);font-weight:inherit}
+@keyframes launch-mark{0%{opacity:0;transform:translateX(53px) scale(.65)}35%{opacity:1;transform:translateX(53px) scale(1)}100%{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes launch-word{0%,24%{opacity:0;transform:translateX(-10px);clip-path:inset(0 100% 0 0)}100%{opacity:1;transform:none;clip-path:inset(0)}}
+
+/* These details also style the player injected by installed Android versions. */
+#detail.reel-detail-ready .reel-detail-art { height:clamp(220px,38vh,355px); background:#171c25 url(/horizon.svg) center 52%/cover }
+#detail.reel-detail-ready .reel-art-fallback { background:none }
+#detail.reel-detail-ready .reel-detail-art img.detail-wash { filter:blur(25px) brightness(.68); transform:scale(1.15) }
+#detail.reel-detail-ready .reel-detail-art img.detail-cover {
+ position:absolute; top:20px; left:50%; z-index:1; transform:translateX(-50%);
+ height:calc(100% - 108px); width:auto; max-width:62%; object-fit:contain;
+ border-radius:10px; box-shadow:0 8px 28px #04080d57;
+}
+#detail.reel-detail-ready .reel-detail-content { margin-top:-72px }
+#detail.reel-detail-ready h1 { font:500 clamp(2.25rem,5.3vw,3.45rem)/1.1 Georgia,"Noto Serif",serif; letter-spacing:-.04em; text-wrap:balance; margin:10px 0 12px }
+#detail.reel-detail-ready .reel-resume-note { font-size:.86rem; margin:17px 0 9px; color:var(--muted) }
+#detail.reel-detail-ready .reel-detail-progress { height:4px; border-radius:4px }
+#detail.reel-detail-ready .reel-detail-actions { margin-top:20px }
+#detail.reel-detail-ready .reel-detail-actions>button { font-size:.94rem }
+#detail.reel-detail-ready .reel-favorite { padding:10px 0; min-height:44px; font-size:.91rem }
+#detail.reel-detail-ready .reel-favorite[aria-pressed="true"] { color:var(--gold) }
+#detail.reel-detail-ready .detail-overview { font-size:.98rem; line-height:1.65; color:#ced5df; margin-top:12px; overflow-wrap:anywhere }
+#detail.reel-detail-ready .detail-info .meta { font-size:.79rem; color:var(--muted); gap:7px 14px }
+@media(max-width:380px) {
+ #detail.reel-detail-ready .reel-detail-content { padding-inline:18px }
+ #detail.reel-detail-ready .reel-detail-actions>button { flex-basis:118px; font-size:.87rem; padding:10px }
+}
+
+.artwork-check{display:flex;align-items:center;gap:10px;color:var(--ink);line-height:1.5}
+.artwork-check input{width:20px;height:20px;accent-color:var(--gold)}
+.artwork-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.artwork-status{margin-top:18px!important;margin-bottom:0!important}
+.artwork-credit{border-top:1px solid var(--line);padding-top:16px;margin-top:22px;font-size:.74rem;color:var(--muted);line-height:1.65}
+.artwork-credit img{display:block;width:100px;height:auto;max-height:32px;margin-bottom:12px}
+.artwork-token-note{line-height:1.6;font-size:.8rem;color:var(--muted)}
+.artwork-token-note a{text-decoration:underline;color:var(--gold)}
+#poster-picker{max-width:780px;padding:28px}
+#poster-picker h2{padding-right:36px;margin-bottom:12px}
+#poster-picker>p{font-size:.85rem;line-height:1.6;color:var(--muted);margin-bottom:20px}
+#poster-search{display:grid;grid-template-columns:minmax(0,1fr) 100px auto;gap:12px;align-items:end}
+#poster-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px;margin-top:24px}
+.poster-choice{background:transparent;text-align:left;padding:0;display:flex;flex-direction:column;gap:8px;border-radius:10px}
+.poster-choice img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:9px;background:var(--panel);border:1px solid var(--line)}
+.poster-choice strong{font-size:.85rem;line-height:1.3}
+.poster-choice span{font-size:.8rem;color:var(--muted)}
+.poster-choice:hover img,.poster-choice:focus-visible img{outline:2px solid var(--gold);outline-offset:3px}
+#poster-message{margin-top:18px;color:var(--muted);font-size:.85rem;line-height:1.6}
+.reel-change-poster{display:block;margin-top:12px;font-size:.8rem}
+@media(max-width:650px){#poster-picker{padding:24px 18px}#poster-search{grid-template-columns:minmax(0,1fr) 85px}#poster-search button{grid-column:1/-1}#poster-results{grid-template-columns:1fr 1fr;gap:22px 14px}.launch-word{font-size:64px}}
+@media(prefers-reduced-motion:reduce){.launch-mark,.launch-word{animation:none}.poster img{transition:none}}
+
+.series-card{min-width:0}
+.series-card .card{width:100%}
+.series-poster-action{background:none;color:var(--gold);font-size:.76rem;text-align:left;padding:9px 0;margin-top:2px;min-height:40px}
+.series-poster-action:hover{text-decoration:underline}
+.artwork-credit a{color:var(--gold);text-decoration:underline}
+/* Older Android APKs replace the player stylesheet. Keep their loading view black. */
+.reel-android-player #player.reel-player-ready #player-shell.reel-soft-loading #video{visibility:hidden!important}
+.reel-android-player #player.reel-player-ready #player-shell.reel-soft-loading #player-message{z-index:3!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;background:#000!important;color:transparent!important;font-size:0!important}
+.reel-android-player #player.reel-player-ready #player-shell.reel-soft-loading #player-message::before{content:''!important;position:static!important;width:44px!important;height:44px!important;margin:0!important;border:2px solid #ffffff26!important;border-top-color:var(--gold)!important;border-radius:50%!important;background:#000!important;box-shadow:0 0 0 128px #000!important;animation:reel-spin 1.1s linear infinite!important}
+.reel-android-player #player.reel-player-ready #player-shell.reel-soft-loading .player-controls,.reel-android-player #player.reel-player-ready #player-shell.reel-soft-loading .reel-transport{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+.reel-android-player #player.reel-player-ready #player-shell.reel-soft-loading .player-header{z-index:4!important;background:none!important}
+.reel-android-player #player.reel-player-ready #player-shell.reel-soft-loading .player-header>div,.reel-android-player #player.reel-player-ready #player-shell.reel-soft-loading #next-episode{visibility:hidden!important}
+.reel-android-player #player.reel-player-ready #player-shell.reel-soft-loading #close-player{background:#ffffff12!important}
+@media(prefers-reduced-motion:reduce){.reel-android-player #player.reel-player-ready #player-shell.reel-soft-loading #player-message::before{animation:none!important;border-color:#ffffff65!important}}
