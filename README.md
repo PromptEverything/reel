@@ -1,5 +1,7 @@
 # Reel
 
+**Quick start** · Extract the source ZIP and open [QUICKSTART.html](QUICKSTART.html) in your browser.
+
 Reel is a local media server for movies, television, music and audiobooks. Browse and stream in a browser, resume on another screen, or download a copy to the Android app. The server keeps the catalogue, accounts, viewing progress and artwork on your computer.
 
 ## Try it with one clip
